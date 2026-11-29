@@ -70,13 +70,18 @@ def datenschutz(p):
 <p>Wenn Sie uns über ein Formular kontaktieren, werden Ihre Angaben und allfällig hochgeladene Dateien über den Formulardienst von Netlify übermittelt und gespeichert und uns per E-Mail weitergeleitet. Wir verwenden diese Daten ausschliesslich zur Bearbeitung Ihrer Anfrage. Zum Schutz vor Spam verwenden wir ein unsichtbares Prüffeld.</p>
 
 <h2>6. Bekanntgabe ins Ausland</h2>
-<p>Durch den Einsatz von Netlify können Personendaten in die USA übermittelt werden. Die USA gelten für Unternehmen, die unter dem Swiss-U.S. Data Privacy Framework zertifiziert sind, als Land mit angemessenem Datenschutz. Wo dies nicht zutrifft, stützen wir uns auf Standardvertragsklauseln oder andere geeignete Garantien.</p>
+<p>Durch den Einsatz von Netlify und Google Ads können Personendaten in die USA übermittelt werden. Die USA gelten für Unternehmen, die unter dem Swiss-U.S. Data Privacy Framework zertifiziert sind, als Land mit angemessenem Datenschutz. Wo dies nicht zutrifft, stützen wir uns auf Standardvertragsklauseln oder andere geeignete Garantien.</p>
 
 <h2>7. Cookies, Tracking und lokale Speicherung</h2>
-<p>Wir verwenden keine Tracking- oder Analyse-Cookies und keine Werbe-Tracker. Die Website speichert im Sitzungsspeicher Ihres Browsers lediglich einen technischen Hinweis, ob die Startanimation bereits angezeigt wurde. Dieser Eintrag enthält keine Personendaten und wird beim Schliessen des Browsers gelöscht.</p>
+<p>Wir verwenden keine Analyse-Cookies. Für die Erfolgsmessung unserer Google-Anzeigen setzen wir das Conversion-Tracking von Google Ads ein (siehe nächster Abschnitt). Zusätzlich speichert die Website im Sitzungsspeicher Ihres Browsers einen technischen Hinweis, ob die Startanimation bereits angezeigt wurde. Dieser Eintrag enthält keine Personendaten und wird beim Schliessen des Browsers gelöscht.</p>
+
+<h3>Google Ads Conversion-Tracking und Anruf-Tracking</h3>
+<p>Wir schalten Anzeigen bei Google Ads und nutzen dafür den Google-Tag (gtag.js) des Anbieters Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Zweck ist die Messung von Anfragen, die über unsere Anzeigen entstehen: Wir sehen, wie viele Besucherinnen und Besucher nach einem Klick auf eine Anzeige ein Formular absenden, unsere Telefonnummer oder E-Mail-Adresse anklicken oder uns anrufen. Dazu setzt Google Cookies in Ihrem Browser und erhebt Daten wie IP-Adresse, Gerät, Browser, aufgerufene Seiten und Zeitpunkt. Wir erhalten nur zusammengefasste Statistiken, die keine Rückschlüsse auf Ihre Person zulassen.</p>
+<p>Wenn Sie über eine Google-Anzeige auf unsere Website kommen, zeigt Ihnen Google statt unserer Telefonnummer eine Weiterleitungsnummer an. Anrufe auf diese Nummer werden direkt zu uns weitergeleitet. Google erfasst dabei Angaben zum Anruf wie Zeitpunkt, Dauer und Vorwahl der Anrufenden, um zu messen, ob ein Anruf aus einer Anzeige entstanden ist.</p>
+<p>Dabei können Daten an Google LLC in die USA übermittelt werden (siehe Ziffer 6). Weitere Informationen finden Sie in der Datenschutzerklärung von Google unter <a class="link-u" href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>. Sie können personalisierte Werbung unter <a class="link-u" href="https://adssettings.google.com" target="_blank" rel="noopener">adssettings.google.com</a> deaktivieren oder Cookies in Ihrem Browser blockieren und löschen.</p>
 
 <h2>8. Schriften und externe Inhalte</h2>
-<p>Alle Schriften und Skripte werden direkt von unserem Server geladen. Es werden keine Inhalte von Google Fonts oder ähnlichen Diensten nachgeladen.</p>
+<p>Alle Schriften und Skripte werden direkt von unserem Server geladen, mit Ausnahme des Google-Tags für Google Ads (siehe Ziffer 7). Es werden keine Inhalte von Google Fonts oder ähnlichen Diensten nachgeladen.</p>
 
 <h2>9. Links zu sozialen Netzwerken und Karten</h2>
 <p>Unsere Website enthält einfache Links zu Instagram und Google Maps. Erst wenn Sie einen solchen Link anklicken, werden Sie auf die Seite des jeweiligen Anbieters weitergeleitet, und es gelten dessen Datenschutzbestimmungen. Beim blossen Besuch unserer Website werden keine Daten an diese Anbieter übermittelt.</p>

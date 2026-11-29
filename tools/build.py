@@ -342,7 +342,68 @@ def seo_files():
         f.write("\n".join(full))
 
 
-def layout(p, title, desc, body, current="", og_img="hero-car.jpg", canonical=None, noindex=False, ld=None):
+# Google Ads Conversion-Tracking (Anleitung vom Kunden, 28.11.2026). Snippets 1:1 übernommen.
+GOOGLE_TAG = """<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=GTM-WCWC9SHW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'GTM-WCWC9SHW');
+  gtag('config', 'AW-18601433894');
+</script>
+<script>
+  // Anrufe ueber die Website (Google-Weiterleitungsnummer)
+  gtag('config', 'AW-18601433894/j6zrCMegs8EdEKa27aVF', {
+    'phone_conversion_number': '079 937 60 87'
+  });
+
+  // Klicks auf Telefonnummer und E-Mail-Adresse
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (href.indexOf('tel:') === 0) {
+      gtag('event', 'conversion', {
+        'send_to': 'AW-18601433894/MAOVCNz2s8EdEKa27aVF',
+        'value': 1.0,
+        'currency': 'CHF'
+      });
+    } else if (href.indexOf('mailto:') === 0) {
+      gtag('event', 'conversion', {
+        'send_to': 'AW-18601433894/OPt_CN_2s8EdEKa27aVF',
+        'value': 1.0,
+        'currency': 'CHF'
+      });
+    }
+  }, true);
+</script>
+"""
+
+CONVERSIONS = {
+    "offerte": """<!-- Event snippet for Lead | Offerte-Formular conversion page -->
+<script>
+  gtag('event', 'conversion', {
+      'send_to': 'AW-18601433894/Mib0CN71s8EdEKa27aVF',
+      'value': 1.0,
+      'currency': 'CHF'
+  });
+</script>
+""",
+    "kontakt": """<!-- Event snippet for Lead | Kontaktformular conversion page -->
+<script>
+  gtag('event', 'conversion', {
+      'send_to': 'AW-18601433894/hpAmCNn2s8EdEKa27aVF',
+      'value': 1.0,
+      'currency': 'CHF'
+  });
+</script>
+""",
+}
+
+
+def layout(p, title, desc, body, current="", og_img="hero-car.jpg", canonical=None, noindex=False, ld=None, conversion=None):
     canonical_url = C["domain"] + "/" + (p.path if canonical is None else canonical)
     if not noindex:
         SITEMAP.append(canonical_url)
@@ -353,7 +414,7 @@ def layout(p, title, desc, body, current="", og_img="hero-car.jpg", canonical=No
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{escape(title)}</title>
+{GOOGLE_TAG}{CONVERSIONS.get(conversion, "")}<title>{escape(title)}</title>
 <meta name="description" content="{escape(desc)}">
 {robots}
 <link rel="canonical" href="{canonical_url}">
@@ -807,7 +868,7 @@ def contact_page():
     <div>
       <h2 class="display d-m" data-lines>{lines("Schreiben Sie uns.")}</h2>
       <p class="muted" style="margin:14px 0 36px">Für eine konkrete Offerte mit Dateien nutzen Sie am besten unser <a class="link-u" style="color:var(--ink)" href="{p.url("offerte/")}">Offertenformular</a>.</p>
-      <form name="kontakt" method="POST" action="{p.form_action("danke/")}" data-netlify="true" netlify-honeypot="bot-field">
+      <form name="kontakt" method="POST" action="{p.form_action("danke/kontakt/")}" data-netlify="true" netlify-honeypot="bot-field">
         <input type="hidden" name="form-name" value="kontakt">
         <p class="hp" aria-hidden="true"><input name="bot-field" tabindex="-1" autocomplete="off"></p>
         <div class="form-grid">
@@ -896,7 +957,7 @@ def quote_page():
 {page_hero(p, "Offerte", ["Machen wir", "es WOW."], "Stellen Sie Ihre Anfrage in wenigen Klicks zusammen. Ohne Beschreibung, Masse oder Fotos. Wir melden uns innert zwei Arbeitstagen.", [("", "Start"), (None, "Offerte")])}
 <section class="section q-section">
   <div class="wrap" style="max-width:1160px">
-    <form class="wizard qform" name="offerte" method="POST" action="{p.form_action("danke/")}" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+    <form class="wizard qform" name="offerte" method="POST" action="{p.form_action("danke/offerte/")}" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" novalidate>
       <input type="hidden" name="form-name" value="offerte">
       <input type="hidden" name="leistung" value="">
       <textarea name="auswahl" hidden></textarea>
@@ -946,8 +1007,8 @@ def quote_page():
     write(p, layout(p, "Offerte anfragen – WOW PRINT", "Unverbindliche Offerte in wenigen Klicks: Beschriftung, Schaufenster, Textildruck, Werbetafeln, Print, Design, Webdesign oder WOW LAB.", body))
 
 
-def thanks_page():
-    p = Page("danke/")
+def thanks_page(kind=None):
+    p = Page("danke/" + (kind + "/" if kind else ""))
     body = f"""
 <section class="center-stage">
   <div class="hero-bgword" aria-hidden="true">WOW</div>
@@ -958,7 +1019,7 @@ def thanks_page():
     <a class="btn btn--solid" href="{p.url("")}" data-magnetic=".3">Zur Startseite {ARROW}</a>
   </div>
 </section>"""
-    write(p, layout(p, "Danke – WOW PRINT", "Vielen Dank für Ihre Anfrage.", body, noindex=True))
+    write(p, layout(p, "Danke – WOW PRINT", "Vielen Dank für Ihre Anfrage.", body, noindex=True, conversion=kind))
 
 
 def not_found():
@@ -1003,6 +1064,8 @@ def main():
     contact_page()
     quote_page()
     thanks_page()
+    thanks_page("offerte")
+    thanks_page("kontakt")
     not_found()
     legal_page("impressum", "Impressum", "Impressum.", "Impressum von WOW PRINT, Rorschach.", impressum)
     legal_page("datenschutz", "Datenschutz", "Datenschutz.", "Datenschutzerklärung von WOW PRINT nach Schweizer Datenschutzgesetz (DSG).", datenschutz)

@@ -3,6 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=GTM-WCWC9SHW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'GTM-WCWC9SHW');
+  gtag('config', 'AW-18601433894');
+</script>
+<script>
+  // Anrufe ueber die Website (Google-Weiterleitungsnummer)
+  gtag('config', 'AW-18601433894/j6zrCMegs8EdEKa27aVF', {
+    'phone_conversion_number': '079 937 60 87'
+  });
+
+  // Klicks auf Telefonnummer und E-Mail-Adresse
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (href.indexOf('tel:') === 0) {
+      gtag('event', 'conversion', {
+        'send_to': 'AW-18601433894/MAOVCNz2s8EdEKa27aVF',
+        'value': 1.0,
+        'currency': 'CHF'
+      });
+    } else if (href.indexOf('mailto:') === 0) {
+      gtag('event', 'conversion', {
+        'send_to': 'AW-18601433894/OPt_CN_2s8EdEKa27aVF',
+        'value': 1.0,
+        'currency': 'CHF'
+      });
+    }
+  }, true);
+</script>
 <title>Kontakt – WOW PRINT Rorschach</title>
 <meta name="description" content="Kontakt zu WOW PRINT, Löwengartenstrasse 6, 9400 Rorschach. Öffnungszeiten Mo–Fr 09:00–12:00 und 14:00–17:00.">
 
@@ -104,7 +140,7 @@
     <div>
       <h2 class="display d-m" data-lines><span class="line"><span>Schreiben Sie uns<span class="dot" aria-hidden="true"></span></span></span></h2>
       <p class="muted" style="margin:14px 0 36px">Für eine konkrete Offerte mit Dateien nutzen Sie am besten unser <a class="link-u" style="color:var(--ink)" href="../offerte/">Offertenformular</a>.</p>
-      <form name="kontakt" method="POST" action="/danke/" data-netlify="true" netlify-honeypot="bot-field">
+      <form name="kontakt" method="POST" action="/danke/kontakt/" data-netlify="true" netlify-honeypot="bot-field">
         <input type="hidden" name="form-name" value="kontakt">
         <p class="hp" aria-hidden="true"><input name="bot-field" tabindex="-1" autocomplete="off"></p>
         <div class="form-grid">

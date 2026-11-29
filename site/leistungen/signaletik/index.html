@@ -3,6 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=GTM-WCWC9SHW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'GTM-WCWC9SHW');
+  gtag('config', 'AW-18601433894');
+</script>
+<script>
+  // Anrufe ueber die Website (Google-Weiterleitungsnummer)
+  gtag('config', 'AW-18601433894/j6zrCMegs8EdEKa27aVF', {
+    'phone_conversion_number': '079 937 60 87'
+  });
+
+  // Klicks auf Telefonnummer und E-Mail-Adresse
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (href.indexOf('tel:') === 0) {
+      gtag('event', 'conversion', {
+        'send_to': 'AW-18601433894/MAOVCNz2s8EdEKa27aVF',
+        'value': 1.0,
+        'currency': 'CHF'
+      });
+    } else if (href.indexOf('mailto:') === 0) {
+      gtag('event', 'conversion', {
+        'send_to': 'AW-18601433894/OPt_CN_2s8EdEKa27aVF',
+        'value': 1.0,
+        'currency': 'CHF'
+      });
+    }
+  }, true);
+</script>
 <title>Schilder – Schilder &amp; Werbetafeln | WOW PRINT Rorschach</title>
 <meta name="description" content="Firmenschilder, Werbetafeln und Wegweiser. Damit man Sie findet und sich an Sie erinnert.">
 
