@@ -561,7 +561,7 @@
     var visible = function (c) { return c.offsetParent !== null && !c.classList.contains('is-out'); };
     var render = function () {
       var c = list[idx], src = $('img', c);
-      img.src = src.currentSrc || src.src;
+      img.src = src.getAttribute('data-full') || src.currentSrc || src.src;
       img.alt = src.alt;
       var h = $('h3', c), s = $('small, .meta', c);
       cap.textContent = h ? h.textContent : '';

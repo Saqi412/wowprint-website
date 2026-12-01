@@ -343,8 +343,28 @@ def seo_files():
 
 
 # Google Ads Conversion-Tracking (Anleitung vom Kunden, 28.11.2026). Snippets 1:1 übernommen.
+# Tempo: gtag.js (ca. 150 KB) wird erst nach dem Laden der Seite geholt, sobald der Besucher
+# tippt/scrollt oder spätestens 3,5 s nach dem Laden. Alle gtag()-Aufrufe davor landen in der
+# dataLayer-Warteschlange und werden dann nachgeschickt. Auf den Danke-Seiten (Conversion)
+# wird sofort geladen, damit keine Anfrage verloren geht.
+GTAG_SRC = "https://www.googletagmanager.com/gtag/js?id=GTM-WCWC9SHW"
+GTAG_LOADER = """<script>
+  (function () {
+    var done = false;
+    function load() {
+      if (done) return; done = true;
+      var s = document.createElement('script'); s.async = true; s.src = '%s';
+      document.head.appendChild(s);
+    }
+    ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (ev) {
+      window.addEventListener(ev, load, { once: true, passive: true });
+    });
+    window.addEventListener('load', function () { setTimeout(load, 3500); });
+  })();
+</script>
+""" % GTAG_SRC
+
 GOOGLE_TAG = """<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=GTM-WCWC9SHW"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -414,7 +434,7 @@ def layout(p, title, desc, body, current="", og_img="hero-car.jpg", canonical=No
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-{GOOGLE_TAG}{CONVERSIONS.get(conversion, "")}<title>{escape(title)}</title>
+{GOOGLE_TAG}{CONVERSIONS.get(conversion, "")}{f'<script async src="{GTAG_SRC}"></script>' + chr(10) if conversion else GTAG_LOADER}<title>{escape(title)}</title>
 <meta name="description" content="{escape(desc)}">
 {robots}
 <link rel="canonical" href="{canonical_url}">
@@ -481,8 +501,35 @@ def write(p, html):
     print("  ✓", os.path.relpath(path, OUT))
 
 
-def img(p, name, alt, extra=""):
-    return f'<img src="{p.asset("img/" + name)}" alt="{escape(alt)}" loading="lazy" decoding="async" {extra}>'
+# sizes = wie breit das Bild tatsächlich gezeichnet wird (inkl. Zuschnitt durch object-fit: cover
+# und Parallax-Überhöhe), gemessen bei 390, 800 und 1440 px Fensterbreite.
+SIZES_DEFAULT = "(max-width: 960px) 100vw, 50vw"
+SIZES_BAND = "(max-width: 640px) 370vw, (max-width: 960px) 190vw, 105vw"
+SIZES_BA = "(max-width: 960px) 120vw, 92vw"
+
+
+def webp_set(p, name):
+    """srcset mit den kleineren WebP-Fassungen aus assets/img/r/ (siehe tools/images.py)."""
+    stem = os.path.splitext(name)[0]
+    rdir = os.path.join(ROOT, "assets", "img", "r")
+    if not os.path.isdir(rdir):
+        return ""
+    ws = sorted(int(f[len(stem) + 1:-5]) for f in os.listdir(rdir)
+                if f.startswith(stem + "-") and f.endswith(".webp") and f[len(stem) + 1:-5].isdigit())
+    return ", ".join(f'{p.asset(f"img/r/{stem}-{w}.webp")} {w}w' for w in ws)
+
+
+def img(p, name, alt, extra="", sizes=SIZES_DEFAULT, eager=False, cls=""):
+    """Bild als <picture>: WebP in passender Grösse, Original-JPG als Rückfall."""
+    load = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
+    c = f' class="{cls}"' if cls else ""
+    tag = f'<img{c} src="{p.asset("img/" + name)}" alt="{escape(alt)}" {load} decoding="async" {extra}>'
+    ss = webp_set(p, name)
+    if not ss:
+        return tag
+    big = ss.rsplit(", ", 1)[-1].rsplit(" ", 1)[0]
+    tag = tag.replace("<img", f'<img data-full="{big}"', 1)
+    return f'<picture><source type="image/webp" srcset="{ss}" sizes="{sizes}">{tag}</picture>'
 
 GALLERY_EXTRA = {}
 
@@ -506,7 +553,7 @@ def service_cards(p):
         <span class="num">{s["num"]}</span>
         <h3 class="display">{s["title"]}</h3>
         <p>{s["sub"]}</p>
-        <div class="thumb">{img(p, s["img"], s["title"] + " – " + s["sub"])}</div>
+        <div class="thumb">{img(p, s["img"], s["title"] + " – " + s["sub"], sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 25vw")}</div>
         <span class="go"><span>{s.get("go", "Mehr")}</span>{ARROW}</span>
       </a>"""
     return cards
@@ -516,7 +563,7 @@ def home():
     p = Page("")
     projects = "".join(f"""
       <article class="project-card" data-cursor="WOW">
-        {img(p, pr["img"], pr["title"])}
+        {img(p, pr["img"], pr["title"], sizes="(max-width: 960px) 140vw, 65vw")}
         <div class="project-meta"><div><h3 class="display">{pr["title"]}</h3><small>{pr["meta"]}</small></div><span class="tag">{pr["label"]}</span></div>
       </article>""" for pr in PROJECTS[:4])
     steps = "".join(f"""
@@ -524,7 +571,7 @@ def home():
     body = f"""
 <section class="hero">
   <div class="hero-bgword" aria-hidden="true">WOW</div>
-  <div class="hero-media">{img(p, "hero-car.jpg", "Sportwagen in Rosa, foliert mit WOW-Schriftzug", 'fetchpriority="high" loading="eager"')}</div>
+  <div class="hero-media">{img(p, "hero-car.jpg", "Sportwagen in Rosa, foliert mit WOW-Schriftzug", eager=True, sizes="(max-width: 960px) 180vw, 100vw")}</div>
   <div class="wrap hero-content">
     <h1 class="display">{lines("Wir machen", "Sie WOW.")}</h1>
     <div class="hero-bottom">
@@ -637,8 +684,8 @@ def service_page(i, s):
   <div class="wrap">
     <div class="section-head"><span class="eyebrow">Vorher / Nachher</span><h2 class="display d-l" data-lines>{lines("Gleiches Auto.", "Neuer Auftritt.")}</h2><p class="muted">Ziehen Sie den Regler und sehen Sie, was eine Folierung aus einem Fahrzeug macht.</p></div>
     <div class="ba" data-reveal>
-      {img(p, "vehicle-after.jpg", "Fahrzeug nach der Folierung")}
-      <img class="ba-before" src="{p.asset("img/vehicle-before.jpg")}" alt="Fahrzeug vor der Folierung" loading="lazy">
+      {img(p, "vehicle-after.jpg", "Fahrzeug nach der Folierung", sizes=SIZES_BA)}
+      {img(p, "vehicle-before.jpg", "Fahrzeug vor der Folierung", cls="ba-before", sizes=SIZES_BA)}
       <span class="ba-label ba-label--l">Vorher</span><span class="ba-label ba-label--r">Nachher</span>
       <div class="ba-handle"></div>
       <input type="range" min="0" max="100" value="50" aria-label="Vorher-Nachher-Vergleich">
@@ -647,7 +694,7 @@ def service_page(i, s):
 </section>"""
     body = f"""
 {page_hero(p, s["sub"], [s["title"] + "."], s["short"], [("", "Start"), ("leistungen/", "Leistungen"), (None, s["title"])], bg_num=s["num"])}
-<div class="media-band">{img(p, s["img"], s["title"] + " – " + s["sub"], 'data-parallax=".25"')}</div>
+<div class="media-band">{img(p, s["img"], s["title"] + " – " + s["sub"], 'data-parallax=".25"', sizes=SIZES_BAND)}</div>
 <section class="section">
   <div class="wrap split">
     <div><span class="eyebrow">{s["num"]} — {s["sub"]}</span><h2 class="display d-m" style="margin-top:18px" data-lines>{lines("Nicht zu", "übersehen.")}</h2></div>
@@ -702,7 +749,7 @@ def wowlab_page(i, s):
     rel = "".join(f'<a class="lab-rel" href="{p.url("leistungen/" + x["slug"] + "/")}"><span class="num">{x["num"]}</span><b class="display">{x["title"]}</b><small>{x["sub"]}</small>{ARROW}</a>' for x in related)
     body = f"""
 {page_hero(p, "WOW PRINT presents", ["WOW LAB."], "Das kreative Design- und Entwicklungsstudio von WOW PRINT. Räume. Objekte. Erlebnisse.", [("", "Start"), ("leistungen/", "Leistungen"), (None, "WOW LAB")], bg_num=s["num"])}
-<div class="media-band">{img(p, s["img"], "WOW LAB – kreativ eingerichteter Laden (Konzeptvisualisierung)", 'data-parallax=".25"')}</div>
+<div class="media-band">{img(p, s["img"], "WOW LAB – kreativ eingerichteter Laden (Konzeptvisualisierung)", 'data-parallax=".25"', sizes=SIZES_BAND)}</div>
 <section class="section">
   <div class="wrap split">
     <div><span class="eyebrow">08 — WOW LAB</span><h2 class="display d-m" style="margin-top:18px" data-lines>{lines("Gewöhnlich", "kann jeder.")}</h2></div>
@@ -783,7 +830,7 @@ def projects_page():
         f'<button class="chip" data-filter="{s["key"]}" aria-pressed="false">{s["title"]}</button>' for s in SERVICES if not s.get("custom"))
     cards = "".join(f"""
       <article class="work-card" data-cat="{pr["cat"]}" data-cursor="WOW" data-reveal>
-        <div class="media">{img(p, pr["img"], pr["title"])}</div>
+        <div class="media">{img(p, pr["img"], pr["title"], sizes="(max-width: 640px) 155vw, 76vw")}</div>
         <div class="info"><h3 class="display">{pr["title"]}</h3><small>{pr["meta"]} · {pr["label"]}</small></div>
       </article>""" for pr in PROJECTS)
     body = f"""
@@ -1052,6 +1099,13 @@ from legal import impressum, datenschutz, agb  # noqa: E402
 
 def main():
     print("Baue WOW PRINT Website" + (" (Vorschau)" if PREVIEW else "") + " …")
+    try:
+        import images
+        n = images.generate()
+        if n:
+            print(f"{n} WebP-Bildfassungen erzeugt")
+    except ImportError:
+        print("Hinweis: Pillow fehlt (pip install pillow), WebP-Fassungen nicht aktualisiert")
     home()
     services_overview()
     for i, s in enumerate(SERVICES):

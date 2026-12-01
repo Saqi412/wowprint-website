@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=GTM-WCWC9SHW"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -39,6 +38,20 @@
     }
   }, true);
 </script>
+<script>
+  (function () {
+    var done = false;
+    function load() {
+      if (done) return; done = true;
+      var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=GTM-WCWC9SHW';
+      document.head.appendChild(s);
+    }
+    ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (ev) {
+      window.addEventListener(ev, load, { once: true, passive: true });
+    });
+    window.addEventListener('load', function () { setTimeout(load, 3500); });
+  })();
+</script>
 <title>WOW PRINT – Wir machen Sie WOW. | Werbetechnik Rorschach</title>
 <meta name="description" content="WOW PRINT aus Rorschach: Fahrzeugbeschriftung, Schaufenster, Textildruck, Print, Schilder, Design und Websites. Alles aus einer Hand.">
 
@@ -54,7 +67,7 @@
 <link rel="icon" href="assets/img/favicon.svg?v=64fed4a5" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=f081b30d">
+<link rel="stylesheet" href="assets/css/style.css?v=6586481c">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "@id": "https://wow-print.ch/#firma", "name": "WOW PRINT", "legalName": "WOW-Print Monaci", "url": "https://wow-print.ch/", "logo": "https://wow-print.ch/assets/img/wowprint-logo.svg", "image": "https://wow-print.ch/assets/img/hero-car.jpg", "description": "Werbetechnik und Design aus Rorschach: Fahrzeugbeschriftung und Folierung, Schaufenster, Textildruck, Print, Schilder, Grafikdesign und Websites.", "email": "info@wow-print.ch", "taxID": "CHE-268.578.431", "telephone": "+41 79 937 60 87", "address": {"@type": "PostalAddress", "streetAddress": "Löwengartenstrasse 6", "postalCode": "9400", "addressLocality": "Rorschach", "addressRegion": "SG", "addressCountry": "CH"}, "areaServed": [{"@type": "City", "name": "Rorschach"}, {"@type": "City", "name": "St. Gallen"}, {"@type": "AdministrativeArea", "name": "Bodensee"}, {"@type": "AdministrativeArea", "name": "St. Galler Rheintal"}, {"@type": "AdministrativeArea", "name": "Thurgau"}, {"@type": "Country", "name": "Schweiz"}], "founder": {"@type": "Person", "name": "Sarah Katharina Monaci", "jobTitle": "Inhaberin"}, "foundingDate": "2026", "priceRange": "CHF 50 – 10’000", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "12:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "14:00", "closes": "17:00"}], "sameAs": ["https://www.instagram.com/wow_print_ch/"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Leistungen", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Fahrzeuge: Fahrzeugbeschriftung & Folierung", "url": "https://wow-print.ch/leistungen/fahrzeugbeschriftung/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Schaufenster: Schaufenster & Sichtschutz", "url": "https://wow-print.ch/leistungen/schaufenster/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Textil: Textildruck & Veredelung", "url": "https://wow-print.ch/leistungen/textildruck/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Druck: Sticker · Folien · Printmedien", "url": "https://wow-print.ch/leistungen/print/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Schilder: Schilder & Werbetafeln", "url": "https://wow-print.ch/leistungen/signaletik/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Design: Grafik · Branding · Logo", "url": "https://wow-print.ch/leistungen/design/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Digital: Webdesign & Websites", "url": "https://wow-print.ch/leistungen/digital/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "WOW LAB: Interior Design, Ladenbau & individuelle Möbel", "url": "https://wow-print.ch/leistungen/wow-lab/"}}]}}</script>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -117,7 +130,7 @@
 
 <section class="hero">
   <div class="hero-bgword" aria-hidden="true">WOW</div>
-  <div class="hero-media"><img src="assets/img/hero-car.jpg?v=37fd23a4" alt="Sportwagen in Rosa, foliert mit WOW-Schriftzug" loading="lazy" decoding="async" fetchpriority="high" loading="eager"></div>
+  <div class="hero-media"><picture><source type="image/webp" srcset="assets/img/r/hero-car-480.webp?v=d6e25af4 480w, assets/img/r/hero-car-800.webp?v=bb1bbac0 800w, assets/img/r/hero-car-1200.webp?v=78cd11b5 1200w, assets/img/r/hero-car-1600.webp?v=5de9e059 1600w, assets/img/r/hero-car-2000.webp?v=ccf1ae73 2000w" sizes="(max-width: 960px) 180vw, 100vw"><img data-full="assets/img/r/hero-car-2000.webp?v=ccf1ae73" src="assets/img/hero-car.jpg?v=37fd23a4" alt="Sportwagen in Rosa, foliert mit WOW-Schriftzug" loading="eager" fetchpriority="high" decoding="async" ></picture></div>
   <div class="wrap hero-content">
     <h1 class="display"><span class="line"><span>Wir machen</span></span> <span class="line"><span>Sie WOW<span class="dot" aria-hidden="true"></span></span></span></h1>
     <div class="hero-bottom">
@@ -142,56 +155,56 @@
         <span class="num">01</span>
         <h3 class="display">Fahrzeuge</h3>
         <p>Fahrzeugbeschriftung & Folierung</p>
-        <div class="thumb"><img src="assets/img/service-vehicle.jpg?v=5f383282" alt="Fahrzeuge – Fahrzeugbeschriftung &amp; Folierung" loading="lazy" decoding="async" ></div>
+        <div class="thumb"><picture><source type="image/webp" srcset="assets/img/r/service-vehicle-480.webp?v=2f8c9503 480w, assets/img/r/service-vehicle-800.webp?v=82b37cbe 800w, assets/img/r/service-vehicle-1200.webp?v=618ab813 1200w, assets/img/r/service-vehicle-1600.webp?v=63fb4bf5 1600w, assets/img/r/service-vehicle-1735.webp?v=be820339 1735w" sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 25vw"><img data-full="assets/img/r/service-vehicle-1735.webp?v=be820339" src="assets/img/service-vehicle.jpg?v=5f383282" alt="Fahrzeuge – Fahrzeugbeschriftung &amp; Folierung" loading="lazy" decoding="async" ></picture></div>
         <span class="go"><span>Mehr</span><svg class="arrow" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
       </a>
       <a class="service-card" href="leistungen/schaufenster/">
         <span class="num">02</span>
         <h3 class="display">Schaufenster</h3>
         <p>Schaufenster & Sichtschutz</p>
-        <div class="thumb"><img src="assets/img/service-windows.jpg?v=f517bbb1" alt="Schaufenster – Schaufenster &amp; Sichtschutz" loading="lazy" decoding="async" ></div>
+        <div class="thumb"><picture><source type="image/webp" srcset="assets/img/r/service-windows-480.webp?v=9a10721f 480w, assets/img/r/service-windows-800.webp?v=1f00d830 800w, assets/img/r/service-windows-1200.webp?v=5e83db64 1200w, assets/img/r/service-windows-1600.webp?v=eb25ff70 1600w, assets/img/r/service-windows-2000.webp?v=a67d7152 2000w" sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 25vw"><img data-full="assets/img/r/service-windows-2000.webp?v=a67d7152" src="assets/img/service-windows.jpg?v=f517bbb1" alt="Schaufenster – Schaufenster &amp; Sichtschutz" loading="lazy" decoding="async" ></picture></div>
         <span class="go"><span>Mehr</span><svg class="arrow" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
       </a>
       <a class="service-card" href="leistungen/textildruck/">
         <span class="num">03</span>
         <h3 class="display">Textil</h3>
         <p>Textildruck & Veredelung</p>
-        <div class="thumb"><img src="assets/img/service-textile.jpg?v=58dfaad2" alt="Textil – Textildruck &amp; Veredelung" loading="lazy" decoding="async" ></div>
+        <div class="thumb"><picture><source type="image/webp" srcset="assets/img/r/service-textile-480.webp?v=7bef39b4 480w, assets/img/r/service-textile-800.webp?v=bbd1bc21 800w, assets/img/r/service-textile-1200.webp?v=1f4fe256 1200w, assets/img/r/service-textile-1600.webp?v=d1c85a23 1600w, assets/img/r/service-textile-2000.webp?v=70eb7dfb 2000w" sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 25vw"><img data-full="assets/img/r/service-textile-2000.webp?v=70eb7dfb" src="assets/img/service-textile.jpg?v=58dfaad2" alt="Textil – Textildruck &amp; Veredelung" loading="lazy" decoding="async" ></picture></div>
         <span class="go"><span>Mehr</span><svg class="arrow" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
       </a>
       <a class="service-card" href="leistungen/print/">
         <span class="num">04</span>
         <h3 class="display">Druck</h3>
         <p>Sticker · Folien · Printmedien</p>
-        <div class="thumb"><img src="assets/img/service-print.jpg?v=1a2831f1" alt="Druck – Sticker · Folien · Printmedien" loading="lazy" decoding="async" ></div>
+        <div class="thumb"><picture><source type="image/webp" srcset="assets/img/r/service-print-480.webp?v=0dcee36a 480w, assets/img/r/service-print-800.webp?v=ada51e96 800w, assets/img/r/service-print-1200.webp?v=16f2996f 1200w, assets/img/r/service-print-1600.webp?v=22eaba9e 1600w, assets/img/r/service-print-2000.webp?v=8ecba424 2000w" sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 25vw"><img data-full="assets/img/r/service-print-2000.webp?v=8ecba424" src="assets/img/service-print.jpg?v=1a2831f1" alt="Druck – Sticker · Folien · Printmedien" loading="lazy" decoding="async" ></picture></div>
         <span class="go"><span>Mehr</span><svg class="arrow" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
       </a>
       <a class="service-card" href="leistungen/signaletik/">
         <span class="num">05</span>
         <h3 class="display">Schilder</h3>
         <p>Schilder & Werbetafeln</p>
-        <div class="thumb"><img src="assets/img/service-signage.jpg?v=179ab027" alt="Schilder – Schilder &amp; Werbetafeln" loading="lazy" decoding="async" ></div>
+        <div class="thumb"><picture><source type="image/webp" srcset="assets/img/r/service-signage-480.webp?v=5653f2df 480w, assets/img/r/service-signage-800.webp?v=a2c82f0e 800w, assets/img/r/service-signage-1200.webp?v=c9dbc8bd 1200w, assets/img/r/service-signage-1600.webp?v=0385dc81 1600w, assets/img/r/service-signage-1737.webp?v=ae3c1842 1737w" sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 25vw"><img data-full="assets/img/r/service-signage-1737.webp?v=ae3c1842" src="assets/img/service-signage.jpg?v=179ab027" alt="Schilder – Schilder &amp; Werbetafeln" loading="lazy" decoding="async" ></picture></div>
         <span class="go"><span>Mehr</span><svg class="arrow" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
       </a>
       <a class="service-card" href="leistungen/design/">
         <span class="num">06</span>
         <h3 class="display">Design</h3>
         <p>Grafik · Branding · Logo</p>
-        <div class="thumb"><img src="assets/img/service-design.jpg?v=a0ae7ab4" alt="Design – Grafik · Branding · Logo" loading="lazy" decoding="async" ></div>
+        <div class="thumb"><picture><source type="image/webp" srcset="assets/img/r/service-design-480.webp?v=1316c489 480w, assets/img/r/service-design-800.webp?v=efe60551 800w, assets/img/r/service-design-1200.webp?v=3cea8925 1200w, assets/img/r/service-design-1600.webp?v=887d0ac3 1600w, assets/img/r/service-design-2000.webp?v=f38b9c2f 2000w" sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 25vw"><img data-full="assets/img/r/service-design-2000.webp?v=f38b9c2f" src="assets/img/service-design.jpg?v=a0ae7ab4" alt="Design – Grafik · Branding · Logo" loading="lazy" decoding="async" ></picture></div>
         <span class="go"><span>Mehr</span><svg class="arrow" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
       </a>
       <a class="service-card" href="leistungen/digital/">
         <span class="num">07</span>
         <h3 class="display">Digital</h3>
         <p>Webdesign & Websites</p>
-        <div class="thumb"><img src="assets/img/service-digital.jpg?v=69741b5f" alt="Digital – Webdesign &amp; Websites" loading="lazy" decoding="async" ></div>
+        <div class="thumb"><picture><source type="image/webp" srcset="assets/img/r/service-digital-480.webp?v=4f13e1f6 480w, assets/img/r/service-digital-800.webp?v=e05c0dc5 800w, assets/img/r/service-digital-1200.webp?v=bb319812 1200w, assets/img/r/service-digital-1600.webp?v=c41ab313 1600w, assets/img/r/service-digital-2000.webp?v=bb2a8d60 2000w" sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 25vw"><img data-full="assets/img/r/service-digital-2000.webp?v=bb2a8d60" src="assets/img/service-digital.jpg?v=69741b5f" alt="Digital – Webdesign &amp; Websites" loading="lazy" decoding="async" ></picture></div>
         <span class="go"><span>Mehr</span><svg class="arrow" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
       </a>
       <a class="service-card" href="leistungen/wow-lab/">
         <span class="num">08</span>
         <h3 class="display">WOW LAB</h3>
         <p>Räume. Objekte. Erlebnisse.</p>
-        <div class="thumb"><img src="assets/img/service-wowlab.jpg?v=f3c3f117" alt="WOW LAB – Räume. Objekte. Erlebnisse." loading="lazy" decoding="async" ></div>
+        <div class="thumb"><picture><source type="image/webp" srcset="assets/img/r/service-wowlab-480.webp?v=e612fe46 480w, assets/img/r/service-wowlab-800.webp?v=44c9cae3 800w, assets/img/r/service-wowlab-1200.webp?v=5dc6f804 1200w, assets/img/r/service-wowlab-1600.webp?v=59cf9f6f 1600w, assets/img/r/service-wowlab-2000.webp?v=c3772f22 2000w" sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 25vw"><img data-full="assets/img/r/service-wowlab-2000.webp?v=c3772f22" src="assets/img/service-wowlab.jpg?v=f3c3f117" alt="WOW LAB – Räume. Objekte. Erlebnisse." loading="lazy" decoding="async" ></picture></div>
         <span class="go"><span>Mehr entdecken</span><svg class="arrow" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
       </a>
     </div>
@@ -218,19 +231,19 @@
     </div>
     <div class="projects-track">
       <article class="project-card" data-cursor="WOW">
-        <img src="assets/img/project-vehicle.jpg?v=ffd89d06" alt="Fahrzeugbranding" loading="lazy" decoding="async" >
+        <picture><source type="image/webp" srcset="assets/img/r/project-vehicle-480.webp?v=6cfa4557 480w, assets/img/r/project-vehicle-800.webp?v=826e744c 800w, assets/img/r/project-vehicle-1200.webp?v=35715e0c 1200w, assets/img/r/project-vehicle-1600.webp?v=7e050615 1600w, assets/img/r/project-vehicle-2000.webp?v=5f3ae290 2000w" sizes="(max-width: 960px) 140vw, 65vw"><img data-full="assets/img/r/project-vehicle-2000.webp?v=5f3ae290" src="assets/img/project-vehicle.jpg?v=ffd89d06" alt="Fahrzeugbranding" loading="lazy" decoding="async" ></picture>
         <div class="project-meta"><div><h3 class="display">Fahrzeugbranding</h3><small>Projekt 001 — 2026</small></div><span class="tag">Fahrzeuge</span></div>
       </article>
       <article class="project-card" data-cursor="WOW">
-        <img src="assets/img/project-windows.jpg?v=5445d52c" alt="Schaufenstergrafik" loading="lazy" decoding="async" >
+        <picture><source type="image/webp" srcset="assets/img/r/project-windows-480.webp?v=21634ba3 480w, assets/img/r/project-windows-800.webp?v=aa2d4a1d 800w, assets/img/r/project-windows-1200.webp?v=e823f5e5 1200w, assets/img/r/project-windows-1536.webp?v=0f9a124f 1536w" sizes="(max-width: 960px) 140vw, 65vw"><img data-full="assets/img/r/project-windows-1536.webp?v=0f9a124f" src="assets/img/project-windows.jpg?v=5445d52c" alt="Schaufenstergrafik" loading="lazy" decoding="async" ></picture>
         <div class="project-meta"><div><h3 class="display">Schaufenstergrafik</h3><small>Projekt 002 — 2026</small></div><span class="tag">Schaufenster</span></div>
       </article>
       <article class="project-card" data-cursor="WOW">
-        <img src="assets/img/project-textile.jpg?v=d0f8b237" alt="Textil" loading="lazy" decoding="async" >
+        <picture><source type="image/webp" srcset="assets/img/r/project-textile-480.webp?v=fd6e3ad0 480w, assets/img/r/project-textile-800.webp?v=1022639d 800w, assets/img/r/project-textile-1200.webp?v=819b312a 1200w, assets/img/r/project-textile-1536.webp?v=f16f3b00 1536w" sizes="(max-width: 960px) 140vw, 65vw"><img data-full="assets/img/r/project-textile-1536.webp?v=f16f3b00" src="assets/img/project-textile.jpg?v=d0f8b237" alt="Textil" loading="lazy" decoding="async" ></picture>
         <div class="project-meta"><div><h3 class="display">Textil</h3><small>Projekt 003 — 2026</small></div><span class="tag">Textil</span></div>
       </article>
       <article class="project-card" data-cursor="WOW">
-        <img src="assets/img/project-print.jpg?v=b7dfb040" alt="Printmedien" loading="lazy" decoding="async" >
+        <picture><source type="image/webp" srcset="assets/img/r/project-print-480.webp?v=7399e25d 480w, assets/img/r/project-print-800.webp?v=ec58b2a9 800w, assets/img/r/project-print-1200.webp?v=aa48a757 1200w, assets/img/r/project-print-1536.webp?v=5c16c6b0 1536w" sizes="(max-width: 960px) 140vw, 65vw"><img data-full="assets/img/r/project-print-1536.webp?v=5c16c6b0" src="assets/img/project-print.jpg?v=b7dfb040" alt="Printmedien" loading="lazy" decoding="async" ></picture>
         <div class="project-meta"><div><h3 class="display">Printmedien</h3><small>Projekt 004 — 2026</small></div><span class="tag">Druck</span></div>
       </article>
       <div class="projects-end">
@@ -322,6 +335,6 @@
 <script src="assets/js/gsap.min.js?v=47da594c" defer></script>
 <script src="assets/js/ScrollTrigger.min.js?v=ba1fa78e" defer></script>
 <script src="assets/js/lenis.min.js?v=79e3a064" defer></script>
-<script src="assets/js/main.js?v=84a38025" defer></script>
+<script src="assets/js/main.js?v=912db1b4" defer></script>
 </body>
 </html>
