@@ -16,7 +16,7 @@ Mehrseitige, statische Website für WOW PRINT (Rorschach). Kein Framework, kein 
 3. Committen und pushen, Netlify veröffentlicht automatisch
 
 ## Bilder ersetzen
-Neue Bilder mit exakt dem Dateinamen aus `HIGGSFIELD-PROMPTS.md` nach `site/assets/img/` legen (JPG, ca. 80 % Qualität). Kein Build nötig.
+Neue Bilder mit exakt dem Dateinamen aus `HIGGSFIELD-PROMPTS.md` nach `site/assets/img/` legen (JPG, ca. 80 % Qualität). Danach `python3 tools/build.py` ausführen (braucht Pillow: `pip install pillow`): Das erzeugt in `site/assets/img/r/` kleinere WebP-Fassungen, die Handys statt des grossen JPG laden. Ohne Build zeigt die Seite weiterhin die alten WebP-Fassungen.
 
 ## Formulare (Netlify Forms)
 - `kontakt` und `offerte` (mit Datei-Upload, max. 8 MB pro Anfrage)

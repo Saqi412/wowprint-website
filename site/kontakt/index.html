@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=GTM-WCWC9SHW"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -39,6 +38,20 @@
     }
   }, true);
 </script>
+<script>
+  (function () {
+    var done = false;
+    function load() {
+      if (done) return; done = true;
+      var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=GTM-WCWC9SHW';
+      document.head.appendChild(s);
+    }
+    ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (ev) {
+      window.addEventListener(ev, load, { once: true, passive: true });
+    });
+    window.addEventListener('load', function () { setTimeout(load, 3500); });
+  })();
+</script>
 <title>Kontakt – WOW PRINT Rorschach</title>
 <meta name="description" content="Kontakt zu WOW PRINT, Löwengartenstrasse 6, 9400 Rorschach. Öffnungszeiten Mo–Fr 09:00–12:00 und 14:00–17:00.">
 
@@ -54,7 +67,7 @@
 <link rel="icon" href="../assets/img/favicon.svg?v=64fed4a5" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/style.css?v=f081b30d">
+<link rel="stylesheet" href="../assets/css/style.css?v=6586481c">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "@id": "https://wow-print.ch/#firma", "name": "WOW PRINT", "legalName": "WOW-Print Monaci", "url": "https://wow-print.ch/", "logo": "https://wow-print.ch/assets/img/wowprint-logo.svg", "image": "https://wow-print.ch/assets/img/hero-car.jpg", "description": "Werbetechnik und Design aus Rorschach: Fahrzeugbeschriftung und Folierung, Schaufenster, Textildruck, Print, Schilder, Grafikdesign und Websites.", "email": "info@wow-print.ch", "taxID": "CHE-268.578.431", "telephone": "+41 79 937 60 87", "address": {"@type": "PostalAddress", "streetAddress": "Löwengartenstrasse 6", "postalCode": "9400", "addressLocality": "Rorschach", "addressRegion": "SG", "addressCountry": "CH"}, "areaServed": [{"@type": "City", "name": "Rorschach"}, {"@type": "City", "name": "St. Gallen"}, {"@type": "AdministrativeArea", "name": "Bodensee"}, {"@type": "AdministrativeArea", "name": "St. Galler Rheintal"}, {"@type": "AdministrativeArea", "name": "Thurgau"}, {"@type": "Country", "name": "Schweiz"}], "founder": {"@type": "Person", "name": "Sarah Katharina Monaci", "jobTitle": "Inhaberin"}, "foundingDate": "2026", "priceRange": "CHF 50 – 10’000", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "12:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "14:00", "closes": "17:00"}], "sameAs": ["https://www.instagram.com/wow_print_ch/"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Leistungen", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Fahrzeuge: Fahrzeugbeschriftung & Folierung", "url": "https://wow-print.ch/leistungen/fahrzeugbeschriftung/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Schaufenster: Schaufenster & Sichtschutz", "url": "https://wow-print.ch/leistungen/schaufenster/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Textil: Textildruck & Veredelung", "url": "https://wow-print.ch/leistungen/textildruck/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Druck: Sticker · Folien · Printmedien", "url": "https://wow-print.ch/leistungen/print/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Schilder: Schilder & Werbetafeln", "url": "https://wow-print.ch/leistungen/signaletik/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Design: Grafik · Branding · Logo", "url": "https://wow-print.ch/leistungen/design/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Digital: Webdesign & Websites", "url": "https://wow-print.ch/leistungen/digital/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "WOW LAB: Interior Design, Ladenbau & individuelle Möbel", "url": "https://wow-print.ch/leistungen/wow-lab/"}}]}}</script>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -212,6 +225,6 @@
 <script src="../assets/js/gsap.min.js?v=47da594c" defer></script>
 <script src="../assets/js/ScrollTrigger.min.js?v=ba1fa78e" defer></script>
 <script src="../assets/js/lenis.min.js?v=79e3a064" defer></script>
-<script src="../assets/js/main.js?v=84a38025" defer></script>
+<script src="../assets/js/main.js?v=912db1b4" defer></script>
 </body>
 </html>
