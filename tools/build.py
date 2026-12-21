@@ -1054,7 +1054,7 @@ def quote_page():
     write(p, layout(p, "Offerte anfragen – WOW PRINT", "Unverbindliche Offerte in wenigen Klicks: Beschriftung, Schaufenster, Textildruck, Werbetafeln, Print, Design, Webdesign oder WOW LAB.", body))
 
 
-def thanks_page(kind=None):
+def thanks_page(kind=None, conversion=None):
     p = Page("danke/" + (kind + "/" if kind else ""))
     body = f"""
 <section class="center-stage">
@@ -1066,7 +1066,7 @@ def thanks_page(kind=None):
     <a class="btn btn--solid" href="{p.url("")}" data-magnetic=".3">Zur Startseite {ARROW}</a>
   </div>
 </section>"""
-    write(p, layout(p, "Danke – WOW PRINT", "Vielen Dank für Ihre Anfrage.", body, noindex=True, conversion=kind))
+    write(p, layout(p, "Danke – WOW PRINT", "Vielen Dank für Ihre Anfrage.", body, noindex=True, conversion=conversion or kind))
 
 
 def not_found():
@@ -1092,6 +1092,184 @@ def legal_page(slug, eyebrow, title, desc, inner):
   <div class="wrap"><div class="legal">{inner(p)}</div></div>
 </section>"""
     write(p, layout(p, f"{eyebrow} – WOW PRINT", desc, body))
+
+
+# ---------------------------------------------------------------- Google-Ads-Landingpages (/lp/...)
+# Vorlage: lp-sichtschutzfolie.html vom Kunden (17.12.2026). Kein Menü, Offerte/Anruf/WhatsApp immer greifbar.
+# Google-Tag + Anruf-Snippet wie auf allen Seiten; Formular -> /danke/<quelle>/ mit «Lead | Offerte-Formular».
+from lp_content import LANDINGPAGES, OFFER_NOTE  # noqa: E402
+from urllib.parse import quote as _urlquote  # noqa: E402
+
+WHATSAPP = "41799376087"   # WhatsApp-Nummer (internationales Format ohne +)
+CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>'
+LP_PHONE = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>'
+LP_WA = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>'
+LP_MAIL = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>'
+LP_ARROW = '<svg viewBox="0 0 18 12" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
+
+
+def lp_page(d):
+    p = Page(f"lp/{d['slug']}/")
+    e = escape
+    tel = f'tel:{C["phone_href"]}'
+    wa = f"https://wa.me/{WHATSAPP}?text={_urlquote(d['wa_text'])}"
+    hero_img, hero_alt, hero_cap = d["hero"]
+    cards = "".join(
+        f'<div class="card">{img(p, f, t, sizes="(max-width: 900px) 50vw, 280px")}<b>{e(t)}</b><span>{e(s)}</span></div>'
+        for f, t, s in d["projects"])
+    pkgs = "".join(
+        f'<div class="pkg{" pkg--hl" if i == 1 else ""}">{"<div class=pkg__badge>Am häufigsten</div>" if i == 1 else ""}'
+        f'<div class="pkg__title">{e(t)}</div><div class="pkg__desc">{e(s)}</div>'
+        f'<div class="pkg__price">Preis: <a href="#offerte">kostenlose Offerte</a></div></div>'
+        for i, (t, s) in enumerate(d["packages"]))
+    steps = "".join(
+        f'<div class="step"><div class="step__n">{i + 1}</div><b>{e(t)}</b><div>{e(s)}</div></div>'
+        for i, (t, s) in enumerate(d["steps"]))
+    faq = "".join(
+        f'<details{" open" if i == 0 else ""}><summary>{e(q)}<span class="plus" aria-hidden="true">+</span></summary><p>{e(a)}</p></details>'
+        for i, (q, a) in enumerate(d["faq"]))
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in d["faq"]]}
+    trust = "".join(f"<span>{CHECK}{e(t)}</span>" for t in d["trust"])
+    logo = wordmark()
+    hero_picture = img(p, hero_img, hero_alt, sizes="(max-width: 900px) 100vw, 560px", eager=True)
+    html = f"""<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{GOOGLE_TAG}{GTAG_LOADER}<title>{e(d["title"])}</title>
+<meta name="description" content="{e(d["desc"])}">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="{C["domain"]}/{p.path}">
+<meta name="theme-color" content="#f5bdbe">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_CH">
+<meta property="og:site_name" content="WOW PRINT">
+<meta property="og:title" content="{e(d["title"])}">
+<meta property="og:description" content="{e(d["desc"])}">
+<meta property="og:image" content="{C["domain"]}/assets/img/{hero_img}">
+<link rel="icon" href="{p.asset("img/favicon.svg")}" type="image/svg+xml">
+<link rel="preload" href="{p.asset("fonts/archivo.woff2")}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{p.asset("fonts/inter.woff2")}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{p.asset("css/lp.css")}">
+<script type="application/ld+json">{json.dumps(faq_ld, ensure_ascii=False)}</script>
+</head>
+<body>
+<!-- Kopfzeile: Logo, Telefon, Offerte. Bewusst kein Hauptmenü -->
+<header class="lp-head">
+  <div class="wrap">
+    <span class="logo">{logo}</span>
+    <div class="lp-head__right">
+      <a class="lp-head__tel hide-m" href="{tel}">{LP_PHONE}{C["phone"]}</a>
+      <a class="btn" href="#offerte">Offerte anfragen</a>
+    </div>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="wrap g2">
+    <div class="hero__text">
+      <div class="eyebrow">{e(d["eyebrow"])}</div>
+      <h1 class="h1">{e(d["h1"])}</h1>
+      <p class="hero__lead">{e(d["lead"])}</p>
+      <div class="hero__btns">
+        <a class="btn" href="#offerte">Offerte in 2 Minuten {LP_ARROW}</a>
+        <a class="btn btn--pink" href="{tel}">Anrufen: {C["phone"]}</a>
+      </div>
+      <div class="trust">{trust}</div>
+      <div class="offer-note">{e(OFFER_NOTE)}</div>
+    </div>
+    <figure>{hero_picture}<figcaption>{e(hero_cap)}</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec sec--alt">
+  <div class="wrap stack" style="gap:36px">
+    <div class="stack"><div class="eyebrow">Einsatzbereiche</div><h2 class="h2">{e(d["projects_title"])}</h2></div>
+    <div class="g4">{cards}</div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap stack" style="gap:36px">
+    <div class="stack" style="max-width:760px"><div class="eyebrow">Preis</div><h2 class="h2">{e(d["price_title"])}</h2><p style="margin:0;color:var(--ink-2)">{e(d["price_intro"])}</p></div>
+    <div class="g3">{pkgs}</div>
+  </div>
+</section>
+
+<section class="sec sec--alt">
+  <div class="wrap stack" style="gap:36px">
+    <div class="stack"><div class="eyebrow">So läuft es ab</div><h2 class="h2">{e(d["steps_title"])}</h2></div>
+    <div class="g3">{steps}</div>
+  </div>
+</section>
+
+<section id="offerte" class="form-sec">
+  <div class="wrap g2">
+    <div class="stack" style="gap:20px">
+      <div class="eyebrow">Offerte anfragen</div>
+      <h2 class="h2">Offerte in 2 Minuten</h2>
+      <p class="form-sec__text">{e(d["form_text"])}</p>
+      <div class="alt-links">
+        <a href="{tel}">{LP_PHONE}Lieber anrufen: {C["phone"]}</a>
+        <a href="{wa}" target="_blank" rel="noopener">{LP_WA}Foto per WhatsApp senden</a>
+        <a href="mailto:{C["email"]}">{LP_MAIL}{C["email"]}</a>
+      </div>
+    </div>
+    <form class="lp-form" name="{d["quelle"]}" method="POST" action="{p.form_action(f"danke/{d['quelle']}/")}" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="{d["quelle"]}">
+      <input type="hidden" name="quelle" value="{d["quelle"]}">
+      <p class="hp"><label>Nicht ausfüllen <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <label>Name<input type="text" name="name" required autocomplete="name"></label>
+      <label>Telefon oder E-Mail<input type="text" name="kontakt" required autocomplete="tel"></label>
+      <label>Was möchten Sie?<textarea name="nachricht" rows="3" placeholder="{e(d["placeholder"])}"></textarea></label>
+      <label>{e(d["upload"])}<input type="file" name="datei"></label>
+      <button class="btn" type="submit">Offerte anfordern</button>
+      <small>Kostenlos und unverbindlich. Ihre Angaben verwenden wir nur für diese Anfrage – <a href="{p.url("datenschutz/")}">Datenschutz</a>.</small>
+    </form>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap stack faq" style="gap:28px">
+    <div class="stack"><div class="eyebrow">Häufige Fragen</div><h2 class="h2">Gut zu wissen</h2></div>
+    <div>{faq}</div>
+  </div>
+</section>
+
+<section class="sec cta">
+  <div class="wrap">
+    <div class="eyebrow">WOW PRINT · Rorschach</div>
+    <h2 class="h2">{e(d["cta"])}</h2>
+    <div class="cta__btns">
+      <a class="btn" href="#offerte">Offerte in 2 Minuten</a>
+      <a class="btn btn--paper" href="{tel}">Anrufen: {C["phone"]}</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="lp-foot">
+  <div class="wrap">
+    <span class="logo">{logo}</span>
+    <div>{ADDRESS} · Mo–Fr 9–12 und 14–17 Uhr</div>
+    <nav><a href="{p.url("impressum/")}">Impressum</a><a href="{p.url("datenschutz/")}">Datenschutz</a><a href="{p.url("agb/")}">AGB</a></nav>
+  </div>
+</footer>
+<!-- Feste Leiste auf dem Handy -->
+<nav class="mbar" aria-label="Schnellkontakt">
+  <a href="#offerte">Offerte</a>
+  <a href="{tel}">Anrufen</a>
+  <a href="{wa}" target="_blank" rel="noopener">WhatsApp</a>
+</nav>
+</body>
+</html>
+"""
+    path = os.path.join(OUT, p.path, "index.html")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(html)
+    print("  ✓", os.path.relpath(path, OUT))
 
 
 from legal import impressum, datenschutz, agb  # noqa: E402
@@ -1120,6 +1298,9 @@ def main():
     thanks_page()
     thanks_page("offerte")
     thanks_page("kontakt")
+    for d in LANDINGPAGES:
+        lp_page(d)
+        thanks_page(d["quelle"], conversion="offerte")
     not_found()
     legal_page("impressum", "Impressum", "Impressum.", "Impressum von WOW PRINT, Rorschach.", impressum)
     legal_page("datenschutz", "Datenschutz", "Datenschutz.", "Datenschutzerklärung von WOW PRINT nach Schweizer Datenschutzgesetz (DSG).", datenschutz)

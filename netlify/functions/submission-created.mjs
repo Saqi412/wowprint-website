@@ -9,6 +9,7 @@ const LABELS = {
   thema: "Thema", nachricht: "Nachricht", leistung: "Leistung", beschreibung: "Beschreibung",
   menge: "Menge", termin: "Termin", budget: "Budget", design: "Design",
   kontaktweg: "Kontaktweg", auswahl: "Auswahl", ergaenzung: "Ergänzung", datei1: "Datei 1", datei2: "Datei 2", datei3: "Datei 3",
+  kontakt: "Telefon oder E-Mail", quelle: "Landingpage", datei: "Datei",
 };
 const SKIP = new Set(["bot-field", "ip", "user_agent", "referrer", "datenschutz", "form-name"]);
 
@@ -44,7 +45,11 @@ export const handler = async (event) => {
       typeof v === "object" ? `<a href="${esc(v.url)}">${esc(v.name)}</a>` : esc(v).replace(/\n/g, "<br>")
     }</td></tr>`).join("")}</table>`;
 
-  const title = form === "offerte" ? "Neue Offert-Anfrage" : "Neue Kontaktanfrage";
+  // Landingpages (Google Ads) heissen lp-sichtschutz, lp-tshirts, ...
+  const title = form === "offerte" ? "Neue Offert-Anfrage"
+    : form.startsWith("lp-") ? `Neue Offert-Anfrage (Landingpage ${form.slice(3)})`
+    : "Neue Kontaktanfrage";
+  const replyTo = data.email || (/^\S+@\S+\.\S+$/.test(String(data.kontakt || "").trim()) ? String(data.kontakt).trim() : undefined);
   const port = Number(env.SMTP_PORT || 465);
   const user = env.SMTP_USER || "info@wow-print.ch";
   const transporter = nodemailer.createTransport({
@@ -53,7 +58,7 @@ export const handler = async (event) => {
   await transporter.sendMail({
     from: `"WOW PRINT Website" <${user}>`,
     to: env.MAIL_TO || "info@wow-print.ch",
-    replyTo: data.email || undefined,
+    replyTo,
     subject: `${title}${data.name ? " von " + data.name : ""}`,
     text: `${title} über wow-print.ch\n\n${text}`,
     html: `<p style="font-family:Arial,sans-serif"><b>${title}</b> über wow-print.ch</p>${html}`,
