@@ -379,7 +379,7 @@ GOOGLE_TAG = """<!-- Google tag (gtag.js) -->
     'phone_conversion_number': '079 937 60 87'
   });
 
-  // Klicks auf Telefonnummer und E-Mail-Adresse
+  // Klicks auf Telefonnummer, E-Mail-Adresse und WhatsApp
   document.addEventListener('click', function (e) {
     var a = e.target.closest ? e.target.closest('a[href]') : null;
     if (!a) return;
@@ -393,6 +393,12 @@ GOOGLE_TAG = """<!-- Google tag (gtag.js) -->
     } else if (href.indexOf('mailto:') === 0) {
       gtag('event', 'conversion', {
         'send_to': 'AW-18601433894/OPt_CN_2s8EdEKa27aVF',
+        'value': 1.0,
+        'currency': 'CHF'
+      });
+    } else if (href.indexOf('https://wa.me/') === 0) {
+      gtag('event', 'conversion', {
+        'send_to': 'AW-18601433894/oTx7CKnJx9EdEKa27aVF',
         'value': 1.0,
         'currency': 'CHF'
       });
