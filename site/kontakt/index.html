@@ -161,7 +161,7 @@
       <p class="muted" style="margin:14px 0 36px">Für eine konkrete Offerte mit Dateien nutzen Sie am besten unser <a class="link-u" style="color:var(--ink)" href="../offerte/">Offertenformular</a>.</p>
       <form name="kontakt" method="POST" action="/danke/kontakt/" data-netlify="true" netlify-honeypot="bot-field">
         <input type="hidden" name="form-name" value="kontakt">
-        <p class="hp" aria-hidden="true"><input name="bot-field" tabindex="-1" autocomplete="off"></p>
+        <p class="hp" aria-hidden="true"><input name="bot-field" tabindex="-1" autocomplete="off"></p><input type="hidden" name="mailversand" value="">
         <div class="form-grid">
           <div class="field"><label for="k-name">Name</label><input id="k-name" name="name" autocomplete="name" required></div>
           <div class="field"><label for="k-firma">Firma <span class="opt">(optional)</span></label><input id="k-firma" name="firma" autocomplete="organization"></div>
@@ -232,5 +232,6 @@
 <script src="../assets/js/ScrollTrigger.min.js?v=ba1fa78e" defer></script>
 <script src="../assets/js/lenis.min.js?v=79e3a064" defer></script>
 <script src="../assets/js/main.js?v=912db1b4" defer></script>
+<script src="../assets/js/anfrage.js?v=ecf3e2a3" defer></script>
 </body>
 </html>

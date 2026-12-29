@@ -468,6 +468,7 @@ def layout(p, title, desc, body, current="", og_img="hero-car.jpg", canonical=No
 <script src="{p.asset("js/ScrollTrigger.min.js")}" defer></script>
 <script src="{p.asset("js/lenis.min.js")}" defer></script>
 <script src="{p.asset("js/main.js")}" defer></script>
+<script src="{p.asset("js/anfrage.js")}" defer></script>
 </body>
 </html>
 """
@@ -923,7 +924,7 @@ def contact_page():
       <p class="muted" style="margin:14px 0 36px">Für eine konkrete Offerte mit Dateien nutzen Sie am besten unser <a class="link-u" style="color:var(--ink)" href="{p.url("offerte/")}">Offertenformular</a>.</p>
       <form name="kontakt" method="POST" action="{p.form_action("danke/kontakt/")}" data-netlify="true" netlify-honeypot="bot-field">
         <input type="hidden" name="form-name" value="kontakt">
-        <p class="hp" aria-hidden="true"><input name="bot-field" tabindex="-1" autocomplete="off"></p>
+        <p class="hp" aria-hidden="true"><input name="bot-field" tabindex="-1" autocomplete="off"></p><input type="hidden" name="mailversand" value="">
         <div class="form-grid">
           <div class="field"><label for="k-name">Name</label><input id="k-name" name="name" autocomplete="name" required></div>
           <div class="field"><label for="k-firma">Firma <span class="opt">(optional)</span></label><input id="k-firma" name="firma" autocomplete="organization"></div>
@@ -1014,7 +1015,7 @@ def quote_page():
       <input type="hidden" name="form-name" value="offerte">
       <input type="hidden" name="leistung" value="">
       <textarea name="auswahl" hidden></textarea>
-      <p class="hp" aria-hidden="true"><input name="bot-field" tabindex="-1" autocomplete="off"></p>
+      <p class="hp" aria-hidden="true"><input name="bot-field" tabindex="-1" autocomplete="off"></p><input type="hidden" name="mailversand" value="">
       <ol class="wizard-progress wizard-progress--2" aria-hidden="true"><li><span>01 Auswahl</span></li><li><span>02 Kontakt</span></li></ol>
 
       <fieldset data-require-main>
@@ -1226,7 +1227,7 @@ def lp_page(d):
     <form class="lp-form" name="{d["quelle"]}" method="POST" action="{p.form_action(f"danke/{d['quelle']}/")}" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field">
       <input type="hidden" name="form-name" value="{d["quelle"]}">
       <input type="hidden" name="quelle" value="{d["quelle"]}">
-      <p class="hp"><label>Nicht ausfüllen <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <p class="hp"><label>Nicht ausfüllen <input name="bot-field" tabindex="-1" autocomplete="off"></label></p><input type="hidden" name="mailversand" value="">
       <label>Name<input type="text" name="name" required autocomplete="name"></label>
       <label>Telefon oder E-Mail<input type="text" name="kontakt" required autocomplete="tel"></label>
       <label>Was möchten Sie?<textarea name="nachricht" rows="3" placeholder="{e(d["placeholder"])}"></textarea></label>
@@ -1268,6 +1269,7 @@ def lp_page(d):
   <a href="{tel}">Anrufen</a>
   <a href="{wa}" target="_blank" rel="noopener">WhatsApp</a>
 </nav>
+<script src="{p.asset("js/anfrage.js")}" defer></script>
 </body>
 </html>
 """
