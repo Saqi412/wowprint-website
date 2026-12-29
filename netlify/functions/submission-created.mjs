@@ -1,6 +1,6 @@
 // Wird von Netlify automatisch bei jeder neuen Formular-Anfrage aufgerufen
 // (Kontakt, Offerte, Landingpages). Schickt die Anfrage per SMTP an
-// info@wow-print.ch und dem Kunden eine Eingangsbestätigung, sofern er eine
+// website@wow-print.ch und dem Kunden eine Eingangsbestätigung, sofern er eine
 // gültige E-Mail-Adresse angegeben hat.
 // Einstellungen kommen aus den Netlify-Umgebungsvariablen:
 //   SMTP_HOST, SMTP_PORT (465 oder 587), SMTP_USER, SMTP_PASS, MAIL_TO (optional)
@@ -66,7 +66,7 @@ export const handler = async (event) => {
   try {
     await transporter.sendMail({
     from: `"WOW PRINT Website" <${user}>`,
-    to: env.MAIL_TO || "info@wow-print.ch",
+    to: env.MAIL_TO || "website@wow-print.ch",
     replyTo: customerMail,
     subject: `${title}${data.name ? " von " + data.name : ""}`,
     text: `${title} über wow-print.ch\n\n${text}`,
@@ -87,7 +87,7 @@ export const handler = async (event) => {
       await transporter.sendMail({
         from: `"WOW PRINT" <${user}>`,
         to: customerMail,
-        replyTo: env.MAIL_TO || "info@wow-print.ch",
+        replyTo: env.MAIL_TO || "website@wow-print.ch",
         subject: "Danke für Ihre Anfrage – WOW PRINT",
         ...confirmation(data.name, summary),
       });
