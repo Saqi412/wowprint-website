@@ -58,7 +58,7 @@ export const handler = async (event) => {
     : "Neue Kontaktanfrage";
   const customerMail = [data.email, data.kontakt].map((v) => String(v || "").trim()).find((v) => EMAIL_RE.test(v));
   const port = Number(env.SMTP_PORT || 465);
-  const user = env.SMTP_USER || "info@wow-print.ch";
+  const user = env.SMTP_USER || "website@wow-print.ch";
   const transporter = nodemailer.createTransport({
     host: env.SMTP_HOST, port, secure: port === 465, auth: { user, pass: env.SMTP_PASS },
   });
