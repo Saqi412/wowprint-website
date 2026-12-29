@@ -62,14 +62,22 @@ export const handler = async (event) => {
   const transporter = nodemailer.createTransport({
     host: env.SMTP_HOST, port, secure: port === 465, auth: { user, pass: env.SMTP_PASS },
   });
-  await transporter.sendMail({
+  console.log(`Neue Anfrage: Formular ${form}, SMTP ${env.SMTP_HOST}:${port} als ${user}`);
+  try {
+    await transporter.sendMail({
     from: `"WOW PRINT Website" <${user}>`,
     to: env.MAIL_TO || "info@wow-print.ch",
     replyTo: customerMail,
     subject: `${title}${data.name ? " von " + data.name : ""}`,
     text: `${title} über wow-print.ch\n\n${text}`,
     html: `<p style="font-family:Arial,sans-serif"><b>${title}</b> über wow-print.ch</p>${html}`,
-  });
+    });
+    console.log("Mail an WOW PRINT verschickt.");
+  } catch (err) {
+    // Genaue Fehlermeldung ins Log, damit man sie in Netlify sieht.
+    console.error("MAIL-FEHLER:", err.code || "", err.responseCode || "", err.command || "", err.message);
+    return { statusCode: 500, body: "mail failed" };
+  }
 
   // Eingangsbestätigung an den Kunden. Ein Fehler hier darf die Anfrage nicht
   // gefährden: die Mail an WOW PRINT ist oben schon raus.
