@@ -8,7 +8,7 @@
   var MAX = 4.5 * 1024 * 1024;
   document.addEventListener('submit', function (e) {
     var f = e.target;
-    if (!f || !f.matches || !f.matches('form[data-netlify]') || e.defaultPrevented || f._wpSent) return;
+    if (!f || f.tagName !== 'FORM' || e.defaultPrevented || f._wpSent) return;
     var flag = f.querySelector('input[name="mailversand"]');
     if (!flag || !window.fetch || !window.FormData) return;
     e.preventDefault();
